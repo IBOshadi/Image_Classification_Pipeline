@@ -1,0 +1,29 @@
+{
+    "name": "image-classification-test",
+    "n_gpu": 1,
+    "arch": {
+        "type": "ResNet18",
+        "args": {
+            "use_pretrained": false
+        }
+    },
+    "data_processing": {
+        "type": "ImageClassificationDataLoader",
+        "args": {
+            "mode": "test",
+            "data_dir": "processed_images",
+            "batch_size": 32,
+            "shuffle": false,
+            "validation_split": 0.0,
+            "num_workers": 0,
+            "weighted_sampling": false,
+            "augmentation": "combined"
+        }
+    },
+    "loss": "cross_entropy_loss",
+    "metrics": [
+        "accuracy",
+        "macro_f1"
+    ],
+    "log_dir": "saved/"
+}
