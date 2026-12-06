@@ -3,7 +3,7 @@
     "seed": 42,
     "n_gpu": 1,
     "arch": {
-        "type": "EfficientNetB0",
+        "type": "ResNet152",
         "args": {
             "use_pretrained": true
         }

@@ -155,8 +155,6 @@ python test.py -c test_config.json \
 The model's output class count is inferred from the prepared dataset, and must
 match the checkpoint that is being evaluated. Testing results are written
 under `saved/testing/` and appended to `training_log.csv`.
-Running the test-report notebook also appends its reported inference timing
-and test metrics to `training_log.csv`.
 
 ## Reproducibility notes
 

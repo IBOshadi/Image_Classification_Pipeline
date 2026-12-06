@@ -4,6 +4,12 @@ from pathlib import Path
 
 
 TRAINING_LOG_PATH = Path(__file__).resolve().parents[1] / 'training_log.csv'
+REMOVED_TRAINING_LOG_FIELDS = {
+    'loss_curve_image',
+    'accuracy_curve_image',
+    'confusion_matrix_image',
+    'classification_report_image',
+}
 TRAINING_LOG_FIELDS = [
     'recorded_at',
     'run_type',
@@ -43,10 +49,6 @@ TRAINING_LOG_FIELDS = [
     'model_forward_pass_time_seconds',
     'mean_forward_pass_time_ms_per_image',
     'images_evaluated',
-    'loss_curve_image',
-    'accuracy_curve_image',
-    'confusion_matrix_image',
-    'classification_report_image',
     'epoch_training_seconds',
     'epoch_validation_seconds',
     'epoch_elapsed_seconds',
@@ -92,20 +94,33 @@ def append_training_log_row(row):
             existing_fields = reader.fieldnames or []
             existing_rows = list(reader)
 
-        fieldnames.extend(field for field in existing_fields if field not in fieldnames)
+        fieldnames.extend(
+            field for field in existing_fields
+            if field not in fieldnames and field not in REMOVED_TRAINING_LOG_FIELDS
+        )
         if existing_fields != fieldnames:
             temporary_path = TRAINING_LOG_PATH.with_suffix('.csv.tmp')
             with temporary_path.open('w', newline='', encoding='utf-8') as log_file:
                 writer = csv.DictWriter(log_file, fieldnames=fieldnames)
                 writer.writeheader()
-                writer.writerows(existing_rows)
+                writer.writerows(
+                    {
+                        field: row.get(field, '')
+                        for field in fieldnames
+                    }
+                    for row in existing_rows
+                )
             os.replace(temporary_path, TRAINING_LOG_PATH)
 
     with TRAINING_LOG_PATH.open('a', newline='', encoding='utf-8') as log_file:
         writer = csv.DictWriter(log_file, fieldnames=fieldnames)
         if log_file.tell() == 0:
             writer.writeheader()
-        writer.writerow(row)
+        writer.writerow({
+            key: value
+            for key, value in row.items()
+            if key not in REMOVED_TRAINING_LOG_FIELDS
+        })
         log_file.flush()
 
 

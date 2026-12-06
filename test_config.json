@@ -2,7 +2,7 @@
     "name": "image-classification-test",
     "n_gpu": 1,
     "arch": {
-        "type": "ResNet18",
+        "type": "ResNet152",
         "args": {
             "use_pretrained": false
         }
