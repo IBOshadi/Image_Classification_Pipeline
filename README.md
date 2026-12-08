@@ -5,6 +5,10 @@ folder-per-class dataset. It includes data preparation, training, testing,
 hyperparameter tuning, architecture search, experiment logging, and evaluation
 reports.
 
+## Dataset
+
+Download the **Brain Tumor MRI Dataset** from [Kaggle](https://www.kaggle.com/datasets/vencerlanz09/bottle-synthetic-images-dataset).
+
 ## Dataset layout
 
 Put each class in its own folder under `Images/`:
